@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Game Optimization LXB is a controller-first Linux game library and optimization tool for TV play.">
+  <meta name="theme-color" content="#071018">
+  <title>Game Optimization LXB</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="wave wave-a" aria-hidden="true"></div>
+  <div class="wave wave-b" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Game Optimization LXB home">
+      <span class="brand-mark">LXB</span><span>Game Optimization</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#screens" data-i18n="navScreens">Screens</a>
+      <a href="#future" data-i18n="navFuture">Next</a>
+    </nav>
+    <div class="tools">
+      <button class="accent-dot active" data-accent="mint" aria-label="Mint accent"></button>
+      <button class="accent-dot violet" data-accent="violet" aria-label="Violet accent"></button>
+      <button class="accent-dot blue" data-accent="blue" aria-label="Blue accent"></button>
+      <button class="lang" id="language" type="button">PL</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">EARLY DEVELOPMENT</span></p>
+        <h1 data-i18n="heroTitle">Your Linux library,<br><em>from the sofa.</em></h1>
+        <p class="lede" data-i18n="heroText">A controller-first game library and optimization workspace for Linux, shaped for the TV and built around the tools you already use.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/DevLukaszNowak/Game-Optimization-LXB" target="_blank" rel="noreferrer" data-i18n="github">View on GitHub</a>
+          <a class="button quiet" href="#screens" data-i18n="explore">Explore the interface</a>
+        </div>
+        <div class="controller-hint"><span class="key">A</span><span data-i18n="hintOpen">open</span><span class="key">B</span><span data-i18n="hintBack">back</span><span class="key">Y</span><span data-i18n="hintHelp">help</span></div>
+      </div>
+      <div class="hero-frame">
+        <div class="frame-label"><span>GAMEOPTI / HOME</span><span>1920 × 1080</span></div>
+        <img src="assets/screenshots/home.png" alt="GameOpti LXB home screen">
+        <div class="frame-glow"></div>
+      </div>
+    </section>
+
+    <section class="signal-row section-wrap" aria-label="Project facts">
+      <div><strong>01</strong><span data-i18n="factOne">TV-ready navigation</span></div>
+      <div><strong>02</strong><span data-i18n="factTwo">Python + native LXB toolkit</span></div>
+      <div><strong>03</strong><span data-i18n="factThree">Linux game optimization</span></div>
+    </section>
+
+    <section class="about section-wrap" id="about">
+      <div class="section-kicker">/ 01</div>
+      <div class="about-grid">
+        <h2 data-i18n="aboutTitle">A calmer way to<br><span>manage games.</span></h2>
+        <div class="about-copy">
+          <p data-i18n="aboutText">Game Optimization LXB brings game discovery, launch settings, MangoHud and storage tools into one focused space. It keeps the interaction simple when you are holding a controller, without hiding the useful details.</p>
+          <p class="muted" data-i18n="aboutTextTwo">The project is in early development. Builds, backend coverage and hardware support are being tested in stages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens section-wrap" id="screens">
+      <div class="section-heading"><div><div class="section-kicker">/ 02</div><h2 data-i18n="screensTitle">Inside the interface</h2></div><p data-i18n="screensText">A few views from the current working build.</p></div>
+      <div class="gallery">
+        <button class="shot shot-large" data-shot="assets/screenshots/library.png"><img src="assets/screenshots/library.png" alt="GameOpti LXB library"><span data-i18n="library">Library</span></button>
+        <button class="shot" data-shot="assets/screenshots/game-details.png"><img src="assets/screenshots/game-details.png" alt="Game details"><span data-i18n="details">Game details</span></button>
+        <button class="shot" data-shot="assets/screenshots/optimization.png"><img src="assets/screenshots/optimization.png" alt="Optimization settings"><span data-i18n="optimization">Optimization</span></button>
+        <button class="shot" data-shot="assets/screenshots/mangohud.png"><img src="assets/screenshots/mangohud.png" alt="MangoHud preview"><span data-i18n="mango">MangoHud preview</span></button>
+        <button class="shot shot-wide" data-shot="assets/screenshots/settings.png"><img src="assets/screenshots/settings.png" alt="Application settings"><span data-i18n="settings">Application settings</span></button>
+      </div>
+    </section>
+
+    <section class="capabilities section-wrap">
+      <div class="section-kicker">/ 03</div>
+      <div class="cap-grid">
+        <div class="cap-intro"><h2 data-i18n="capTitle">Tools that stay<br><span>close at hand.</span></h2><p data-i18n="capText">The current build connects the pieces that matter most during a game session.</p></div>
+        <div class="cap-list">
+          <article><span>01</span><h3 data-i18n="capOneTitle">Library & launch</h3><p data-i18n="capOneText">Steam, Heroic, Lutris and manually added games in one controller-friendly library.</p></article>
+          <article><span>02</span><h3 data-i18n="capTwoTitle">Profiles & MangoHud</h3><p data-i18n="capTwoText">Per-game Proton, Gamescope, GameMode, FPS and overlay configuration with a local preview.</p></article>
+          <article><span>03</span><h3 data-i18n="capThreeTitle">Storage analysis</h3><p data-i18n="capThreeText">Read-only analysis and guarded Btrfs workflows, with deep cleanup and recovery journals.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ecosystem section-wrap">
+      <div class="ecosystem-card"><div class="section-kicker">/ 04</div><h2 data-i18n="ecoTitle">Built in the<br><span>LineXinBar orbit.</span></h2><p data-i18n="ecoText">GameOpti LXB uses lxb-toolkit for native rendering and input, following the ideas of LineXinBar while remaining useful on KDE Plasma and GNOME.</p><div class="link-row"><a href="https://github.com/Petexy/LineXinBar" target="_blank" rel="noreferrer">LineXinBar ↗</a><a href="https://github.com/Petexy/lxb-toolkit" target="_blank" rel="noreferrer">lxb-toolkit ↗</a><a href="https://github.com/DevLukaszNowak/Game-Optimization-Linux" target="_blank" rel="noreferrer">Desktop GameOpti ↗</a></div></div></div>
+    </section>
+
+    <section class="future section-wrap" id="future">
+      <div class="section-kicker">/ 05</div><div class="future-grid"><h2 data-i18n="futureTitle">What comes<br><span>next.</span></h2><div><p data-i18n="futureText">The roadmap is deliberately short: finish the controller flows, broaden the storage backend and keep testing real hardware.</p><ul><li data-i18n="futureOne">More complete storage workflows</li><li data-i18n="futureTwo">Broader desktop and runner coverage</li><li data-i18n="futureThree">More controller and accessibility testing</li></ul></div></div>
+    </section>
+
+    <section class="closing section-wrap"><p class="eyebrow"><span class="pulse"></span><span data-i18n="closingKicker">WORK IN PROGRESS</span></p><h2 data-i18n="closingTitle">Follow the build<br>on GitHub.</h2><a class="button primary" href="https://github.com/DevLukaszNowak/Game-Optimization-LXB" target="_blank" rel="noreferrer" data-i18n="githubProject">Open project repository</a></section>
+  </main>
+  <footer class="footer section-wrap"><span>Game Optimization LXB</span><span>GPL-3.0-only · DevŁukaszNowak</span><span>2026</span></footer>
+  <dialog id="lightbox"><button class="close" aria-label="Close">×</button><img alt="Expanded interface screenshot"></dialog>
+  <script src="assets/site.js"></script>
+</body>
+</html>
