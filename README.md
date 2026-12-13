@@ -23,7 +23,7 @@ These images come from an isolated demonstration library. They contain no user p
 
 | Library | Game details |
 | --- | --- |
-| ![Library](assets/screenshots/library.png) | ![Game details](assets/screenshots/game-details.png) |
+| ![Library](assets/screenshots/library.png) | ![Game details](assets/screenshots/game-overview.png) |
 
 | Optimization | MangoHud |
 | --- | --- |
