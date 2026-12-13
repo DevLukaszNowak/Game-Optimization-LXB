@@ -19,7 +19,7 @@ Game Optimization LXB is a controller-first Linux game library and optimization 
 
 ## Screenshots
 
-These images come from an isolated demonstration library. They contain no user paths, accounts or Steam data.
+These images come from an isolated demonstration library. The visible game covers are real Steam artwork fetched from the public CDN for the screenshots; their trademarks and artwork belong to their respective owners. The images contain no user paths, accounts or Steam data. Sources are listed in [`assets/screenshots/SOURCES.md`](assets/screenshots/SOURCES.md).
 
 | Library | Game details |
 | --- | --- |
@@ -28,6 +28,10 @@ These images come from an isolated demonstration library. They contain no user p
 | Optimization | MangoHud |
 | --- | --- |
 | ![Optimization](assets/screenshots/optimization.png) | ![MangoHud](assets/screenshots/mangohud.png) |
+
+| Proton | Storage and compression |
+| --- | --- |
+| ![Proton](assets/screenshots/proton.png) | ![Storage](assets/screenshots/storage.png) |
 
 ## Planned
 

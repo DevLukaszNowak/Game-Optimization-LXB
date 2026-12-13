@@ -1,6 +1,9 @@
 import argparse
 import runpy
 import os
+import struct
+import zlib
+from urllib.request import urlopen
 from pathlib import Path
 
 import lxb_toolkit as lxb
@@ -24,9 +27,93 @@ fixture['GAMES'][:] = [
     ('990111', 'Starfield', 'Starfield', (49, 99, 174), (9, 18, 38), 12000000000),
     ('990112', 'Hades II', 'Hades2', (214, 92, 176), (34, 14, 58), 3200000000),
 ]
+STEAM_ART = {
+    '990101': ('1091500', 'Cyberpunk 2077'), '990102': ('1245620', 'Elden Ring'),
+    '990103': ('292030', 'The Witcher 3'), '990104': ('2767030', 'Marvel Rivals'),
+    '990105': ('1551360', 'Forza Horizon 5'), '990106': ('1174180', 'Red Dead Redemption 2'),
+    '990107': ('990080', 'Hogwarts Legacy'), '990108': ('782330', 'DOOM Eternal'),
+    '990109': ('1086940', "Baldur's Gate 3"), '990110': ('1593500', 'God of War'),
+    '990111': ('1716740', 'Starfield'), '990112': ('1145350', 'Hades II'),
+}
 fixture['make_library']()
 demo = Path('/tmp/gameopti-demo')
 home = demo / 'home'
+
+
+def art_png(width, height, top, bottom, motif):
+    pixels = []
+    for y in range(height):
+        row = []
+        f = y / max(1, height - 1)
+        base = tuple(int(top[i] * (1 - f) + bottom[i] * f) for i in range(3))
+        for x in range(width):
+            glow = int(18 * max(0, 1 - abs(x / width - .5) * 2))
+            row.append(tuple(min(255, channel + glow) for channel in base))
+        pixels.append(row)
+
+    def paint(x, y, colour):
+        if 0 <= y < height and 0 <= x < width:
+            pixels[y][x] = colour
+
+    def line(x1, y1, x2, y2, colour, thickness=2):
+        steps = max(abs(x2 - x1), abs(y2 - y1), 1)
+        for step in range(steps + 1):
+            x = round(x1 + (x2 - x1) * step / steps)
+            y = round(y1 + (y2 - y1) * step / steps)
+            for dx in range(-thickness, thickness + 1):
+                for dy in range(-thickness, thickness + 1):
+                    paint(x + dx, y + dy, colour)
+
+    def circle(cx, cy, radius, colour):
+        for y in range(max(0, cy - radius), min(height, cy + radius + 1)):
+            for x in range(max(0, cx - radius), min(width, cx + radius + 1)):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= radius ** 2:
+                    paint(x, y, colour)
+
+    glow = (255, 220, 126)
+    shadow = (10, 12, 31)
+    accent = (220, 75, 120)
+    if motif % 4 == 0:
+        circle(width // 2, height // 3, width // 3, (31, 55, 119))
+        for i in range(7):
+            line(width // 2, height // 3, i * width // 6, height, (80, 161, 220), 1)
+        circle(width // 2, height // 3, width // 12, glow)
+    elif motif % 4 == 1:
+        for i in range(6):
+            line(0, height - i * height // 8, width, height // 3 + i * height // 10, glow, 1)
+        circle(width // 2, height // 3, width // 7, (194, 125, 64))
+        circle(width // 2, height // 3, width // 12, shadow)
+    elif motif % 4 == 2:
+        for i in range(9):
+            line(width // 2, height // 2, i * width // 8, i * height // 8, accent, 1)
+            line(width // 2, height // 2, width - i * width // 8, height - i * height // 8, glow, 1)
+        circle(width // 2, height // 2, width // 8, shadow)
+        circle(width // 2, height // 2, width // 14, glow)
+    else:
+        for i in range(13):
+            x = (i * 47 + motif * 31) % width
+            y = (i * 83 + motif * 19) % height
+            circle(x, y, max(2, width // 35), (151, 196, 232))
+        line(width // 6, height * 3 // 4, width * 5 // 6, height // 5, glow, 3)
+        circle(width * 3 // 4, height // 4, width // 9, accent)
+
+    raw = b''.join(b'\x00' + bytes(channel for pixel in row for channel in pixel) for row in pixels)
+    def chunk(kind, data):
+        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
+    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw, 6)) + chunk(b'IEND', b'')
+
+
+for index, game in enumerate(fixture['GAMES']):
+    app_id, _, _, top, bottom, _ = game
+    cache = home / '.local' / 'share' / 'Steam' / 'appcache' / 'librarycache' / app_id
+    cache.mkdir(parents=True, exist_ok=True)
+    steam_id, _ = STEAM_ART[app_id]
+    for filename in ('library_600x900_2x.jpg', 'library_600x900.jpg'):
+        with urlopen(f'https://cdn.cloudflare.steamstatic.com/steam/apps/{steam_id}/{filename}', timeout=20) as response:
+            cache.joinpath(filename).write_bytes(response.read())
+    with urlopen(f'https://cdn.cloudflare.steamstatic.com/steam/apps/{steam_id}/library_hero.jpg', timeout=20) as response:
+        cache.joinpath('library_hero.jpg').write_bytes(response.read())
+
 os.environ.update({
     'HOME': str(home),
     'XDG_CONFIG_HOME': str(home / '.config'),
